@@ -142,9 +142,16 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   overflow: hidden;
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   background: #0a0a14;
+}
+
+.canvas-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
   container-type: size;
 }
 
@@ -171,10 +178,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   word-break: break-word;
 }
 .output:empty { display: none; }
-/* Leave room for the reveal button, which only overlays this pane while the
-   code column is hidden. */
-.app.code-hidden .output { padding-top: 48px; }
-
 /* Button that reveals the code column again when it is hidden. */
 .reveal-code {
   position: absolute;
@@ -191,13 +194,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 }
 
 
-/* Playback and shape controls stay over the drawing area. */
+/* Keep the playback and shape controls below the drawing. */
 .control-panel {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  z-index: 2;
+  margin: 0 16px 16px;
   display: grid;
   gap: 9px;
   padding: 10px 12px;
@@ -245,17 +244,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .control input { width: 100%; accent-color: #89ddff; }
 
 .drawing-toolbar {
-  position: absolute;
-  top: 12px;
-  left: 54px;
-  right: 16px;
-  z-index: 2;
+  margin: 12px 16px 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
 }
+.app.code-hidden .drawing-toolbar { margin-left: 54px; }
 .drawing-select {
   max-width: 100%;
   padding: 7px 10px;
@@ -276,5 +272,5 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
     border-right: 0;
     border-bottom: 1px solid #3a3a5e;
   }
-  .control-panel { left: 8px; right: 8px; bottom: 8px; }
+  .control-panel { margin: 0 8px 8px; }
 }
